@@ -40,6 +40,15 @@ flowchart LR
 
 **使用技術**　Python · Google Agent Development Kit（ADK） · Gemini API · GitHub API · A2A · FastAPI · React · Vite · Docker · Google Cloud Run
 
+### 実装時の課題と解決策
+
+- **ローカル環境からクラウド環境への移行** - ADK Webを使用してローカル環境で動作するエージェントを作成できたものの、外部ユーザーが利用できるWebアプリケーションとして公開するには、別途システムを構築する必要がありました。そこで以下の
+  - Streamlit + Render
+  - Cloudflare Workers
+  - React + FastAPI + Google Cloud Run
+
+の３つの選択肢からReactとFastAPIによるフロントエンド・バックエンド分離構成を採用しました。これにより、AIエージェントをAPI経由で利用できるシステムへと拡張することに成功しました。
+
 ## 2. 手の動きでEV3を操作するシステム
 
 [ソースコード・実行方法](./mediapipe_ev3/README.md) ｜ [デモ映像（MP4・18秒）](./mediapipe_ev3/demo.mp4) ｜ [動作判定](./mediapipe_ev3/hand_motion.py) ｜ [テストコード](./mediapipe_ev3/tests/test_control.py)
@@ -73,7 +82,8 @@ flowchart TD
     D --> E[Pythonコードを実行]
     E --> F[モーター・センサーの制御]
 ```
-
+### 実装時の課題と解決策
+- **PCとEV3の接続** - Bluetooth接続の失敗やSSH接続時のホスト名解決エラーに直面し、表面上は接続できているはずなのに動作しないという状況が発生した。そこでターミナルからBluetoothによるIP通信環境を構築し、SSHによる遠隔操作を実現した。
 
 ## 3. 神戸活 授業資料閲覧サイト
 
